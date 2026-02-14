@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheConnect | Women in Tech Ecosystem</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f9f6ff;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        nav h2 {
+            color: #7b2cbf;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: #7b2cbf;
+        }
+
+        /* HERO */
+        header {
+            height: 100vh;
+            background: linear-gradient(135deg, #7b2cbf, #c77dff);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        header p {
+            max-width: 600px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: white;
+            color: #7b2cbf;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #f3e8ff;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #7b2cbf;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            width: 300px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #7b2cbf;
+        }
+
+        /* FORM */
+        form {
+            max-width: 500px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input,
+        textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            padding: 12px;
+            background: #7b2cbf;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a189a;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #7b2cbf;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+
+            header h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <h2>SheConnect</h2>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#opportunities">Opportunities</a></li>
+            <li><a href="#mentorship">Mentorship</a></li>
+            <li><a href="#safety">Safety</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <header>
+        <h1>Empowering Women in Tech</h1>
+        <p>Building a connected ecosystem of mentorship, opportunities, safety, and community support for women in
+            technology.</p>
+        <a href="#opportunities" class="btn">Explore Opportunities</a>
+        <a href="#mentorship" class="btn">Find Mentor</a>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2 class="section-title">Why SheConnect?</h2>
+        <p>Women in technology often face barriers including lack of mentorship, limited exposure to opportunities, and
+            safety concerns. SheConnect bridges this gap by creating a centralized support ecosystem.</p>
+    </section>
+
+    <!-- OPPORTUNITIES -->
+    <section id="opportunities">
+        <h2 class="section-title">Opportunities</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>Women in AI Internship</h3>
+                <p>AI & ML internship program designed for women innovators.</p>
+            </div>
+            <div class="card">
+                <h3>Leadership Scholarship</h3>
+                <p>Financial support for women pursuing tech careers.</p>
+            </div>
+            <div class="card">
+                <h3>National Women Hackathon</h3>
+                <p>Compete, innovate, and collaborate in a women-focused hackathon.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENTORSHIP -->
+    <section id="mentorship">
+        <h2 class="section-title">Mentorship Program</h2>
+        <p>AI-powered mentor matching helps you find the best mentor based on your interests!</p>
+        <form id="mentorForm">
+            <input type="text" id="studentName" placeholder="Your Name" required>
+            <input type="text" id="techDomain" placeholder="Your Tech Domain (AI, Web, Data, Cybersecurity)" required>
+            <input type="text" id="careerGoal" placeholder="Your Career Goal" required>
+            <button type="submit">Find My Mentor 🤖</button>
+        </form>
+        <div id="mentorResult" style="margin-top:20px; font-weight:bold;"></div>
+    </section>
+
+    <!-- SAFETY -->
+    <section id="safety">
+        <h2 class="section-title">Safety Resources</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>Emergency Helplines</h3>
+                <p>Access verified emergency and campus safety contacts.</p>
+            </div>
+            <div class="card">
+                <h3>Internship Safety Guide</h3>
+                <p>Checklist and guidelines to ensure safe professional environments.</p>
+            </div>
+            <div class="card">
+                <h3>Safe Accommodation Tips</h3>
+                <p>Guidance on selecting verified and secure accommodations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2 class="section-title">Join SheConnect</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="4" placeholder="How would you like to join?"></textarea>
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 SheConnect | Built for Think Her Hack</p>
+    </footer>
+
+    <!-- AI MENTOR MATCHING SCRIPT -->
+    <script>
+        // Sample mentor database
+        const mentors = [
+            { name: "Alice Johnson", domain: "AI / ML", expertise: "Machine Learning, NLP", email: "alice@example.com" },
+            { name: "Priya Singh", domain: "Web Development", expertise: "Frontend, React, UI/UX", email: "priya@example.com" },
+            { name: "Fatima Khan", domain: "Cybersecurity", expertise: "Network Security, Ethical Hacking", email: "fatima@example.com" },
+            { name: "Sara Lee", domain: "Data Science", expertise: "Data Analysis, Visualization", email: "sara@example.com" }
+        ];
+
+        // AI Matching logic
+        document.getElementById("mentorForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("studentName").value.toLowerCase();
+            const domain = document.getElementById("techDomain").value.toLowerCase();
+
+            // Advanced matching: find mentor with partial domain match
+            let matchedMentor = mentors.find(m => m.domain.toLowerCase().includes(domain));
+
+            // Fallback: random mentor if no match
+            if (!matchedMentor) {
+                matchedMentor = mentors[Math.floor(Math.random() * mentors.length)];
+            }
+
+            // Display result
+            document.getElementById("mentorResult").innerHTML = `
+    Hello <b>${name}</b>! Your recommended mentor is:<br>
+    <b>${matchedMentor.name}</b> (${matchedMentor.domain})<br>
+    Expertise: ${matchedMentor.expertise}<br>
+    Contact: ${matchedMentor.email}
+  `;
+        });
+    </script>
+
+</body>
+
+</html>

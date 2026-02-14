@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheConnect | Women in Tech Ecosystem</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f9f6ff;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        nav h2 {
+            color: #7b2cbf;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: #7b2cbf;
+        }
+
+        /* HERO */
+        header {
+            height: 100vh;
+            background: linear-gradient(135deg, #7b2cbf, #c77dff);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        header p {
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: white;
+            color: #7b2cbf;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #f3e8ff;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #7b2cbf;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            width: 300px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #7b2cbf;
+        }
+
+        /* CONTACT FORM */
+        form {
+            max-width: 500px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input,
+        textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            padding: 12px;
+            background: #7b2cbf;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a189a;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #7b2cbf;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+
+            header h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>SheConnect</h2>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#opportunities">Opportunities</a></li>
+            <li><a href="#mentorship">Mentorship</a></li>
+            <li><a href="#safety">Safety</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Empowering Women in Tech</h1>
+        <p>Building a connected ecosystem of mentorship, opportunity, safety, and community support for women in
+            technology.</p>
+        <a href="#opportunities" class="btn">Explore Opportunities</a>
+        <a href="#mentorship" class="btn">Request Mentor</a>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">Why SheConnect?</h2>
+        <p>Women in technology often face barriers including lack of mentorship, limited exposure to opportunities, and
+            safety concerns. SheConnect bridges this gap by creating a centralized support ecosystem.</p>
+    </section>
+
+    <section id="opportunities">
+        <h2 class="section-title">Opportunities</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>Women in AI Internship</h3>
+                <p>AI & ML focused internship designed for women innovators.</p>
+            </div>
+            <div class="card">
+                <h3>Leadership Scholarship</h3>
+                <p>Financial support for women pursuing tech careers.</p>
+            </div>
+            <div class="card">
+                <h3>National Women Hackathon</h3>
+                <p>Compete, innovate, and collaborate in a women-focused hackathon.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="mentorship">
+        <h2 class="section-title">Mentorship Program</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>Structured Matching</h3>
+                <p>Students are matched with mentors based on domain interest and career goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="safety">
+        <h2 class="section-title">Safety Resources</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>Emergency Helplines</h3>
+                <p>Access verified emergency and campus safety contacts.</p>
+            </div>
+            <div class="card">
+                <h3>Internship Checklist</h3>
+                <p>Guidelines to ensure safe professional environments.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Join SheConnect</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="4" placeholder="How would you like to join?"></textarea>
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 SheConnect | Built for Think Her Hack</p>
+    </footer>
+
+</body>
+
+</html>

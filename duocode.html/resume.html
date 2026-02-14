@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCV - Online Resume Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            background: #7b2cbf;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 18px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            padding: 30px;
+            gap: 30px;
+        }
+
+        .form-container,
+        .preview-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            flex: 1;
+            min-width: 300px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container h2,
+        .preview-container h2 {
+            color: #7b2cbf;
+            margin-bottom: 20px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            background: #7b2cbf;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background: #5a189a;
+        }
+
+        #resumePreview {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            min-height: 400px;
+            background: #fafafa;
+        }
+
+        .photo-upload-container {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 2px dashed #7b2cbf;
+            border-radius: 10px;
+            background: #f9f5ff;
+            transition: all 0.3s ease;
+        }
+
+        .photo-upload-container:hover {
+            background: #f0e6ff;
+            border-color: #5a189a;
+        }
+
+        .photo-upload-container label {
+            display: block;
+            font-weight: 500;
+            color: #7b2cbf;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        #photoPreview {
+            margin-top: 15px;
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 3px solid #7b2cbf;
+            display: none;
+        }
+
+        @media(max-width:768px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>SmartCV - Resume Builder</h1>
+        <p>Create your professional resume in minutes!</p>
+        <a href="../index.html"
+            style="color: white; text-decoration: none; background: #5a189a; padding: 8px 20px; border-radius: 20px; display: inline-block; margin-top: 10px; font-size: 14px;">←
+            Back to ConnectHer</a>
+    </header>
+
+    <div class="container">
+
+        <!-- FORM -->
+        <div class="form-container">
+            <h2>Enter Your Details</h2>
+
+            <!-- Photo Upload Section -->
+            <div class="photo-upload-container">
+                <label for="photo">📷 Upload Your Photo</label>
+                <input type="file" id="photo" accept="image/*" style="display: block; margin: 0 auto;">
+                <img id="photoPreview" alt="Photo Preview">
+            </div>
+
+            <input type="text" id="name" placeholder="Full Name">
+            <input type="text" id="email" placeholder="Email">
+            <input type="text" id="phone" placeholder="Phone">
+            <textarea id="about" placeholder="About You (minimum 25 words)" rows="4"></textarea>
+            <textarea id="education" placeholder="Education (Degree, College, Year)"></textarea>
+            <textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+            <textarea id="projects" placeholder="Projects (comma separated)"></textarea>
+            <select id="template">
+                <option value="template1">Template 1</option>
+                <option value="template2">Template 2</option>
+            </select>
+            <button id="generate">Update Preview</button>
+            <button id="download">Download PDF</button>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="preview-container">
+            <h2>Resume Preview</h2>
+            <div id="resumePreview">
+                <h3>Your Resume Will Appear Here</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        // Photo upload preview
+        let photoDataURL = '';
+        document.getElementById('photo').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    photoDataURL = event.target.result;
+                    const preview = document.getElementById('photoPreview');
+                    preview.src = photoDataURL;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // LIVE PREVIEW
+        document.getElementById('generate').addEventListener('click', function () {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const about = document.getElementById('about').value;
+            const education = document.getElementById('education').value;
+            const skills = document.getElementById('skills').value;
+            const projects = document.getElementById('projects').value;
+            const template = document.getElementById('template').value;
+
+            // Validate About You section has at least 25 words
+            const wordCount = about.trim().split(/\s+/).filter(word => word.length > 0).length;
+            if (wordCount < 25) {
+                alert('Please enter at least 25 words in the "About You" section. Current word count: ' + wordCount);
+                return;
+            }
+
+            let previewHTML = '';
+
+            // Add photo if uploaded
+            if (photoDataURL) {
+                previewHTML += `<div style="text-align: center; margin-bottom: 20px;">
+                    <img src="${photoDataURL}" style="width: 120px; height: 120px; border-radius: 10px; object-fit: cover; border: 3px solid #7b2cbf;">
+                </div>`;
+            }
+
+            previewHTML += `<h2>${name}</h2><p>Email: ${email} | Phone: ${phone}</p>`;
+            previewHTML += `<h3>About</h3><p>${about}</p>`;
+            previewHTML += `<h3>Education</h3><p>${education}</p>`;
+            previewHTML += `<h3>Skills</h3><p>${skills}</p>`;
+            previewHTML += `<h3>Projects</h3><p>${projects}</p>`;
+            previewHTML += `<p>Template Used: ${template}</p>`;
+
+            document.getElementById('resumePreview').innerHTML = previewHTML;
+        });
+
+        // DOWNLOAD PDF
+        document.getElementById('download').addEventListener('click', function () {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            doc.html(document.getElementById('resumePreview'), {
+                callback: function (pdf) { pdf.save('SmartCV_Resume.pdf'); },
+                x: 10,
+                y: 10
+            });
+        });
+    </script>
+
+</body>
+
+</html>

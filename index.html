@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ConnectHer - Women in Tech</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fce4ec;
+        }
+
+        header {
+            background: #e91e63;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #f06292;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #e91e63;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        button {
+            background: #e91e63;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c2185b;
+        }
+
+        footer {
+            background: #e91e63;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="lp.jpg" alt="ConnectHer Logo" style="height: 50px;">
+        <h1>ConnectHer</h1>
+        <p>Empowering Women in Technology</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#opportunities">Opportunities</a>
+        <a href="#mentorship">Mentorship</a>
+        <a href="#safety">Safety Hub</a>
+        <a href="#community">Community</a>
+        <a href="duocode.html/resume.html">Resume</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home">
+        <h2>About ConnectHer</h2>
+        <p>
+            ConnectHer is a platform that supports women in tech by providing mentorship,
+            opportunities, safety resources, and a supportive community.
+        </p>
+    </section>
+
+    <!-- OPPORTUNITIES -->
+    <section id="opportunities">
+        <h2>Opportunities for Women</h2>
+
+        <div class="card">
+            <h3>Internships</h3>
+            <p>Find internships specially designed for women.</p>
+
+            <p><strong>College Intern (paid) - Internship</strong></p>
+            <a href="https://share.google/N87iKesppD9eqaJdX" target="_blank">
+                <button>View Opportunity</button>
+            </a>
+
+            <p style="margin-top: 15px;"><strong>Internship Opportunity</strong></p>
+            <a href="https://share.google/UEYK9KqmVVqD8UqMN" target="_blank">
+                <button>View Opportunity</button>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Hackathons</h3>
+            <p>Participate in women-focused hackathons.</p>
+            <button>View</button>
+        </div>
+
+        <div class="card">
+            <h3>Scholarships</h3>
+            <p>Explore scholarships for women in tech.</p>
+            <p><strong>Progress STEM Scholarships</strong></p>
+            <a href="https://www.progress.com/social-responsibility/stem-scholarships" target="_blank">
+                <button>View Scholarship</button>
+            </a>
+        </div>
+
+    </section>
+
+    <!-- MENTORSHIP -->
+    <section id="mentorship">
+        <h2>Request a Mentor</h2>
+
+        <form onsubmit="submitMentorForm()">
+            <input type="text" id="name" placeholder="Your Name" required><br><br>
+            <input type="email" id="email" placeholder="Your Email" required><br><br>
+            <input type="text" id="interest" placeholder="Area of Interest" required><br><br>
+            <button type="submit">Submit</button>
+        </form>
+
+        <p id="mentorMessage"></p>
+
+    </section>
+
+    <!-- SAFETY HUB -->
+    <section id="safety">
+        <h2>Safety Hub</h2>
+
+        <div class="card">
+            <p>Women Helpline: 1091</p>
+            <p>Emergency: 112</p>
+            <p>Campus Security: 9999999999</p>
+            <button onclick="alert('Calling Emergency...')">Quick Help</button>
+        </div>
+
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="community">
+        <h2>Community Space</h2>
+
+        <p>Join our community group to share ideas and support.</p>
+        <button>Join WhatsApp Group</button>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+
+        <form>
+            <input type="text" placeholder="Name"><br><br>
+            <input type="email" placeholder="Email"><br><br>
+            <textarea placeholder="Message"></textarea><br><br>
+            <button>Send</button>
+        </form>
+
+    </section>
+
+    <footer>
+        <p>ConnectHer © 2026 | Think Her Hack</p>
+    </footer>
+
+    <script>
+        function submitMentorForm() {
+            event.preventDefault();
+            document.getElementById("mentorMessage").innerHTML =
+                "Thank you! Your request has been submitted.";
+        }
+    </script>
+
+</body>
+
+</html>
